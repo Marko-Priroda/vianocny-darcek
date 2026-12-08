@@ -16,6 +16,7 @@
 <meta name="theme-color" content="#122e36">
 <style>
 *{box-sizing:border-box}body{margin:0;font:18px system-ui,sans-serif;color:#fff4db;background:#122e36;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;overflow-x:hidden}main{position:relative;width:min(94%,480px);padding:24px 12px;z-index:1}h1{font-size:clamp(26px,7vw,38px);margin:0 0 12px}p{line-height:1.5;margin:10px 0 20px}.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}.flake{position:absolute;background:white;animation:fall linear infinite;opacity:.65}@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(110vh)}}.gift{display:block;width:min(100%,360px);margin:auto;background:none;border:0;cursor:pointer;touch-action:manipulation;color:inherit;padding:0;transition:transform .2s}.gift:hover{transform:scale(1.03)}.gift:focus-visible,a:focus-visible{outline:4px solid white;outline-offset:5px}.gift svg{display:block;width:100%;height:auto;overflow:visible}.lid{transform-origin:50% 40%;transition:transform .7s cubic-bezier(.15,.7,.25,1),opacity .7s}.box{transition:transform .5s,opacity .65s}.opening .lid{transform:translateY(-85px) rotate(-17deg);opacity:0}.opening .box{transform:translateY(22px) scale(.9);opacity:0}.cta{display:block;border:0;border-bottom:5px solid #23572e;background:#438c48;color:white;text-decoration:none;font-size:19px;font-weight:800;padding:18px 12px;border-radius:6px;max-width:350px;margin:18px auto 0}.hint{font-weight:bold;font-size:22px;color:#ffdc81}.panel{background:#203e44;border:3px solid #e8c66c;padding:28px 16px;box-shadow:0 8px 0 #0b2228}.panel[hidden],.stage[hidden]{display:none}.panel:not([hidden]){animation:appear .35s ease-out}@keyframes appear{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}small{display:block;margin-top:18px;color:#c7d7d4}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.pending{color:#ffdc81;background:#162f35;border:1px dashed #e8c66c;padding:16px 10px;margin:20px auto;font-weight:700;border-radius:6px}.signature{margin:18px 0 0;color:#dce9df;font-style:italic}.panel h2{color:#ffdc81;font-size:23px;margin:22px 0 8px}.panel h1:focus{outline:none}.panel{border-radius:8px}.gift:disabled{cursor:default}
 </style>
 </head>
 <body>
@@ -35,17 +36,26 @@
 </button>
 </section>
 <section class="panel" id="reveal" hidden aria-live="polite">
-<h1>🎄 Veselé Vianoce!</h1>
-<p>Podarilo sa ti rozbaliť skúšobný darček.</p>
-<h2>Prekvapenie funguje!</h2>
-<a class="cta" id="download" href="data:text/plain;charset=utf-8,Vianocny%20darcek%20funguje%21" download="skusobny-darcek.txt">STIAHNUŤ DARČEK</a>
-<small>Skúšobná verzia V2 · zatiaľ bez Minecraft modu.</small>
+<svg viewBox="0 0 160 110" width="160" height="110" aria-hidden="true" shape-rendering="crispEdges">
+<path fill="#d9e8e4" d="M0 94H160V110H0z"/>
+<path fill="#885a39" d="M73 80H87V98H73z"/>
+<path fill="#357e4a" d="M80 5H87V22H97V38H108V55H120V72H132V89H28V72H40V55H52V38H63V22H73V5z"/>
+<path fill="#8fc8ad" d="M63 22H97V27H63zM52 38H108V43H52zM40 55H120V60H40zM28 72H132V77H28z"/>
+<path fill="#ffda82" d="M73 0H87V14H73zM58 48H65V55H58zM95 66H102V73H95z"/>
+<path fill="#e34a4e" d="M89 31H96V38H89zM51 79H58V86H51zM108 79H115V86H108z"/>
+</svg>
+<h1 id="greeting" tabindex="-1">Veselé Vianoce!</h1>
+<p>Prajem ti krásne Vianoce, veľa radosti a kopec nových dobrodružstiev.</p>
+<h2>Tvoj Minecraft darček</h2>
+<p>Pripravil som pre teba špeciálne prekvapenie do Minecraftu – novú verziu nášho Create modu. Nech ti prinesie veľa zábavy, nových stavieb a fantastických vynálezov!</p>
+<div id="gift-content"><p class="pending">Tvoj darček sa ešte dokončuje…</p></div>
+<p class="signature">Od tvojho brata 🎄</p>
 </section>
 <noscript>Na animáciu rozbaľovania je potrebný JavaScript.</noscript>
 </main>
 <script>
 const snow=document.querySelector('.snow');
 for(let i=0;i<42;i++){let f=document.createElement('span');f.className='flake';const s=2+i%4;f.style.cssText='left:'+((i*73+11)%100)+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+(5+i%8)+'s;animation-delay:-'+(i%12)+'s';snow.append(f)}
-const gift=document.getElementById('gift');gift.addEventListener('click',()=>{gift.disabled=true;gift.classList.add('opening');setTimeout(()=>{document.getElementById('stage').hidden=true;document.getElementById('reveal').hidden=false;document.getElementById('download').focus({preventScroll:true})},matchMedia('(prefers-reduced-motion: reduce)').matches?30:700)},{once:true});
+const gift=document.getElementById('gift');gift.addEventListener('click',()=>{gift.disabled=true;gift.classList.add('opening');setTimeout(()=>{document.getElementById('stage').hidden=true;document.getElementById('reveal').hidden=false;document.getElementById('greeting').focus({preventScroll:true})},matchMedia('(prefers-reduced-motion: reduce)').matches?30:700)},{once:true});
 </script>
 </body></html>

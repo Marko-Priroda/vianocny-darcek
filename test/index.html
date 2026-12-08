@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vianočné prekvapenie</title>
+<meta name="description" content="Ťukni na darček a rozbaľ svoje prekvapenie!">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🎁 Vianočný darček pre teba">
+<meta property="og:description" content="Ťukni a rozbaľ svoje prekvapenie!">
+<meta property="og:url" content="https://marko-priroda.github.io/vianocny-darcek/test/">
+<meta property="og:image" content="https://marko-priroda.github.io/vianocny-darcek/test/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="315">
+<meta name="theme-color" content="#122e36">
+<style>
+*{box-sizing:border-box}body{margin:0;font:18px system-ui,sans-serif;color:#fff4db;background:#122e36;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;overflow-x:hidden}main{position:relative;width:min(94%,480px);padding:24px 12px;z-index:1}h1{font-size:clamp(26px,7vw,38px);margin:0 0 12px}p{line-height:1.5;margin:10px 0 20px}.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}.flake{position:absolute;background:white;animation:fall linear infinite;opacity:.65}@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(110vh)}}.gift{display:block;width:min(100%,360px);margin:auto;background:none;border:0;cursor:pointer;touch-action:manipulation;color:inherit;padding:0;transition:transform .2s}.gift:hover{transform:scale(1.03)}.gift:focus-visible,a:focus-visible{outline:4px solid white;outline-offset:5px}.gift svg{display:block;width:100%;height:auto;overflow:visible}.lid{transform-origin:50% 40%;transition:transform .7s cubic-bezier(.15,.7,.25,1),opacity .7s}.box{transition:transform .5s,opacity .65s}.opening .lid{transform:translateY(-85px) rotate(-17deg);opacity:0}.opening .box{transform:translateY(22px) scale(.9);opacity:0}.cta{display:block;border:0;border-bottom:5px solid #23572e;background:#438c48;color:white;text-decoration:none;font-size:19px;font-weight:800;padding:18px 12px;border-radius:6px;max-width:350px;margin:18px auto 0}.hint{font-weight:bold;font-size:22px;color:#ffdc81}.panel{background:#203e44;border:3px solid #e8c66c;padding:28px 16px;box-shadow:0 8px 0 #0b2228}.panel[hidden],.stage[hidden]{display:none}.panel:not([hidden]){animation:appear .35s ease-out}@keyframes appear{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}small{display:block;margin-top:18px;color:#c7d7d4}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<main>
+<section class="stage" id="stage">
+<h1>Vianočné prekvapenie</h1>
+<p>Pod stromčekom ťa čaká darček!</p>
+<button class="gift" id="gift" aria-label="Rozbaliť darček">
+<svg viewBox="0 0 320 250" aria-hidden="true" shape-rendering="crispEdges">
+<path fill="#d9e8e4" d="M0 221H320V250H0z"/>
+<path fill="#285a47" d="M4 221V184H16V161H28V138H40V161H52V184H64V221zM256 221V184H268V161H280V138H292V161H304V184H316V221z"/>
+<g class="box"><path fill="#9c2839" d="M76 111H244V224H76z"/><path fill="#c43b46" d="M76 111H228V213H76z"/><path fill="#e1ae4e" d="M142 111H178V224H142z"/><path fill="#ffda82" d="M142 111H157V213H142z"/></g>
+<g class="lid"><path fill="#e34a4e" d="M64 83H256V121H64z"/><path fill="#a52b39" d="M64 113H256V121H64z"/><path fill="#ffda82" d="M142 83H178V121H142z"/><path fill="#e7b853" d="M160 83H112V68H96V43H126V56H144V70H160V83H208V68H224V43H194V56H176V70H160z"/><path fill="#ffda82" d="M148 68H172V85H148z"/></g>
+</svg>
+<span class="hint">ŤUKNI SEM A ROZBAĽ MA!</span>
+</button>
+</section>
+<section class="panel" id="reveal" hidden aria-live="polite">
+<h1>🎄 Veselé Vianoce!</h1>
+<p>Podarilo sa ti rozbaliť skúšobný darček.</p>
+<h2>Prekvapenie funguje!</h2>
+<a class="cta" id="download" href="data:text/plain;charset=utf-8,Vianocny%20darcek%20funguje%21" download="skusobny-darcek.txt">STIAHNUŤ DARČEK</a>
+<small>Skúšobná verzia V2 · zatiaľ bez Minecraft modu.</small>
+</section>
+<noscript>Na animáciu rozbaľovania je potrebný JavaScript.</noscript>
+</main>
+<script>
+const snow=document.querySelector('.snow');
+for(let i=0;i<42;i++){let f=document.createElement('span');f.className='flake';const s=2+i%4;f.style.cssText='left:'+((i*73+11)%100)+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+(5+i%8)+'s;animation-delay:-'+(i%12)+'s';snow.append(f)}
+const gift=document.getElementById('gift');gift.addEventListener('click',()=>{gift.disabled=true;gift.classList.add('opening');setTimeout(()=>{document.getElementById('stage').hidden=true;document.getElementById('reveal').hidden=false;document.getElementById('download').focus({preventScroll:true})},matchMedia('(prefers-reduced-motion: reduce)').matches?30:700)},{once:true});
+</script>
+</body></html>
